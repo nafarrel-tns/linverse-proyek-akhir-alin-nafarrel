@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linverse | Kalkulator Aljabar Linear</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="halaman" id="top">
+    <header class="kepala">
+      <div>
+        <div class="logo-slot" id="logo-slot"><h1 id="judul-linverse" title="Linverse (Linear Universe)">Linverse</h1></div>
+        <p class="sub">
+          <strong>Jelajahi semesta aljabar linear.</strong>
+          Hitung EBT / OBE, determinan, invers, dan SPL lengkap dengan langkahnya, pakai pecahan eksak.
+        </p>
+      </div>
+      <div class="format-wrap">
+        <span class="format-label" id="label-format">Tampilan angka di hasil</span>
+        <div class="format-box" role="group" aria-labelledby="label-format">
+          <button type="button" class="fmt-btn aktif" data-format="pecahan">Pecahan (1/2)</button>
+          <button type="button" class="fmt-btn" data-format="desimal">Desimal (0.5)</button>
+        </div>
+        <p class="ket ket-pecahan"><b>Pecahan:</b> angka ditulis sebagai pembagian, misalnya 1/3. Nilainya persis, tanpa pembulatan.</p>
+        <p class="ket ket-desimal"><b>Desimal:</b> angka ditulis pakai titik, misalnya 1/3 jadi 0.3333. Gampang dibaca, tapi bisa dibulatkan.</p>
+      </div>
+    </header>
+
+    <nav class="menu-tab" aria-label="Menu operasi">
+      <i id="garis-tab"></i>
+      <button type="button" class="tab aktif" data-tab="rref">EBT / OBE</button>
+      <button type="button" class="tab" data-tab="det">Determinan</button>
+      <button type="button" class="tab" data-tab="invers">Invers</button>
+      <button type="button" class="tab" data-tab="spl">SPL</button>
+    </nav>
+
+    <main class="meja">
+    <section class="kertas kiri">
+      <div class="kertas-judul">
+        <h2 id="judul-input">Input Matriks</h2>
+        <span class="catatan" id="desk-input">Isi dengan bilangan bulat, pecahan (2/3), atau desimal (0.5). Sel kosong dianggap 0.</span>
+      </div>
+
+      <div class="atur-baris">
+        <div id="kontrol-matriks" class="grup-inline">
+          <label>Baris
+            <select id="pilih-baris">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+          <span id="tanda-kali">×</span>
+          <label id="grup-kolom">Kolom
+            <select id="pilih-kolom">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="kontrol-det" class="grup-inline hidden">
+          <label>Metode
+            <select id="pilih-metode-det">
+              <option value="reduksi">Reduksi Baris (OBE)</option>
+              <option value="kofaktor">Kofaktor</option>
+            </select>
+          </label>
+          <label id="grup-kof-arah" class="hidden">Arah
+            <select id="pilih-kof-jenis">
+              <option value="baris">Baris</option>
+              <option value="kolom">Kolom</option>
+            </select>
+          </label>
+          <label id="grup-kof-indeks" class="hidden">ke-
+            <select id="pilih-kof-indeks"></select>
+          </label>
+        </div>
+
+        <div id="kontrol-spl" class="grup-inline hidden">
+          <label>Pers.
+            <select id="pilih-pers">
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+          <label>Var.
+            <select id="pilih-var">
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="kontrol-metode-spl" class="grup-inline hidden">
+          <label>Metode
+            <select id="pilih-metode-spl">
+              <option value="gauss-jordan">Gauss-Jordan</option>
+              <option value="cramer">Cramer</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="pilih-contoh">Contoh
+          <select id="pilih-preset"></select>
+        </label>
+      </div>
+
+      <div class="area-input">
+        <div id="wadah-grid" class="wadah-grid"></div>
+
+        <div id="bantu-simbol" class="bantu-simbol">
+          <span class="bantu-teks">Cepat:</span>
+          <button type="button" class="btn-simbol" data-sisip="-">&minus;</button>
+          <button type="button" class="btn-simbol" data-sisip="/">/</button>
+          <button type="button" class="btn-simbol" data-sisip=".">.</button>
+          <button type="button" class="btn-simbol" data-sisip="0">0</button>
+          <button type="button" class="btn-simbol" data-sisip="hapus">Hapus</button>
+        </div>
+      </div>
+
+      <div class="tombol-aksi">
+        <button type="button" class="btn-hitung" id="btn-hitung">Hitung</button>
+        <button type="button" class="btn-biasa" id="btn-bersih">Kosongkan isian</button>
+        <button type="button" class="btn-biasa" id="btn-identitas">Isi matriks identitas</button>
+      </div>
+
+      <div id="pesan-error" class="kotak-err hidden" role="alert"></div>
+    </section>
+
+    <div class="kanan">
+    <section class="kertas" id="panel-hasil" aria-live="polite">
+      <div class="kertas-judul">
+        <h2 id="judul-hasil">Hasil</h2>
+        <span id="label-status" class="badge">Siap</span>
+      </div>
+
+      <div id="area-hasil" class="area-hasil">
+        <p class="catatan">Pilih contoh atau isi matriks, lalu klik Hitung.</p>
+      </div>
+    </section>
+
+    </div>
+    </main>
+
+    <footer class="bawah">
+      Linverse (Linear Universe) &middot; Tugas Proyek Akhir Aljabar Linear &middot; Nafarrel Rashya Tanusaputra &middot; <span class="npm">140810250013</span>
+    </footer>
+  </div>
+
+  <script src="js/pecahan.js"></script>
+  <script src="js/obe.js"></script>
+  <script src="js/aljabar.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
