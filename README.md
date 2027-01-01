@@ -1,35 +1,37 @@
 # Linverse
 
-Kalkulator aljabar linear berbasis web untuk menghitung matriks dan SPL dengan pecahan eksak (tanpa pembulatan dan tanpa library matematika eksternal).
+Linverse (Linear Universe) adalah kalkulator aljabar linear berbasis web yang saya buat untuk proyek akhir mata kuliah Aljabar Linear. Semuanya berjalan langsung di browser tanpa perlu install apa-apa, tanpa server, dan tanpa library matematika.
+
+Semua hitungan disimpan dalam bentuk pecahan eksak pakai `BigInt`, jadi angka seperti `1/3` tidak berubah jadi `0.3333` di tengah proses. Selain hasil akhir, program juga menampilkan langkah pengerjaannya.
+
+## Tautan
+
+- Program: https://nafarrel-tns.github.io/linverse-proyek-akhir-alin-nafarrel/
+- GitHub: https://github.com/nafarrel-tns/linverse-proyek-akhir-alin-nafarrel
 
 ## Fitur
 
-- **EBT / OBE**: menampilkan langkah reduksi baris dalam mode berurutan (Lihat semua) maupun satu per satu (Prev / Next, mendukung tombol panah keyboard).
-- **Determinan**: menggunakan metode reduksi baris (OBE) atau ekspansi kofaktor (baris/kolom).
-- **Invers**: menggunakan metode Gauss-Jordan `[A | I]`, lengkap dengan verifikasi `A × A⁻¹ = I`.
-- **SPL** (maks. 4 persamaan & 5 variabel): mendukung metode Gauss-Jordan dan Cramer, termasuk uji nilai parameter untuk solusi tak hingga.
-- **Responsif**: nyaman dibuka di laptop, tablet, maupun HP. Sel input memakai `inputmode="decimal"` dengan tombol cepat (`−`, `/`, `.`, `0`, `Hapus`), dan langkah OBE yang panjang bisa digeser ke samping di HP.
+- EBT / OBE: reduksi matriks maksimal 5 × 5 sampai bentuk eselon baris tereduksi, lengkap dengan rank dan langkah OBE.
+- Determinan: untuk matriks persegi maksimal 5 × 5, bisa pakai metode reduksi baris atau ekspansi kofaktor.
+- Invers: metode Gauss-Jordan `[A | I]` dengan pengecekan `A × A⁻¹ = I` dan keterangan kalau matriks tidak punya invers.
+- SPL: maksimal 4 persamaan dan 5 variabel, tersedia metode Gauss-Jordan (solusi tunggal, tak hingga/parametrik, atau inkonsisten) dan aturan Cramer.
+- Pilihan tampilan angka (pecahan atau desimal) dan langkah OBE (lihat semua atau satu per satu).
 
-## Struktur Folder
+## Format Input
+
+- Bilangan bulat, contoh: `3`, `-5`
+- Pecahan, contoh: `2/3`, `-1/4`
+- Desimal, contoh: `0.5` atau `0,5`
+- Sel kosong dianggap `0`
+
+## Struktur File
 
 ```text
-index.html          halaman utama
-style.css           tampilan & responsif
-js/
-  pecahan.js        aritmetika pecahan eksak berbasis BigInt
-  obe.js            operasi baris elementer & matriks dasar
-  aljabar.js        RREF, determinan, invers, dan solver SPL
-  app.js            logika antarmuka & render hasil
-  ui.js             animasi ringan & scroll otomatis
-fonts/             huruf Orbitron lokal untuk judul (teks/angka pakai Exo 2 & Space Grotesk dari Google Fonts)
-```
-
-## Cara Menjalankan
-
-Buka langsung file `index.html` di browser, atau jalankan server lokal:
-
-```bash
-python3 -m http.server 8000
-```
-
-Setelah itu buka `http://localhost:8000`.
+index.html        kerangka halaman dan menu
+style.css         tampilan dan responsif HP
+fonts/            font Orbitron lokal
+js/pecahan.js     kelas Pecahan berbasis BigInt
+js/obe.js         fungsi OBE dan operasi matriks dasar
+js/aljabar.js     algoritma EBT, determinan, invers, dan SPL
+js/ui.js          animasi, sorot baris, dan tampilan UI
+js/app.js         pengatur input, tombol, contoh, dan hasil
